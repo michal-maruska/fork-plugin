@@ -1,12 +1,12 @@
 #pragma once
 
 extern "C" {
-#include "fork_requests.h"
+#include "forking_machine/fork_requests.h"
 #undef max
 #undef min
 }
 
-#include "colors.h"
+#include "forking_machine/colors.h"
 #include <cstdio>
 
 extern "C" {
@@ -31,7 +31,7 @@ extern "C" {
 #undef max
 #undef min
 }
-#include "fork_base.h"
+#include "forking_machine/fork_base.h"
 
 extern void
 hand_over_event_to_next_plugin(const InternalEvent& event, PluginInstance* const nextPlugin);

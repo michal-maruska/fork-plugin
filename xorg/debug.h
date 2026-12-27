@@ -1,6 +1,6 @@
 #pragma once
 
-#include "config.h"
+#include "forking_machine/config.h"
 
 #if DEBUG
 

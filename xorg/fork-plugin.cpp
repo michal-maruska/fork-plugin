@@ -15,14 +15,14 @@
  *   NotifyThaw: ---
  */
 
-#include "platform.h"
+#include "forking_machine/platform.h"
 extern "C" {
-#include <fork_requests.h>
+#include <forking_machine/fork_requests.h>
 #undef max
 #undef min
 }
 
-#include "config.h"
+#include "forking_machine/config.h"
 #include "debug.h"
 
 #include <memory>

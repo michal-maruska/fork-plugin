@@ -1,11 +1,11 @@
 #pragma once
 
-#include "machine.h"
-#include "userspace.h"
+#include "forking_machine/machine.h"
+#include "forking_machine/userspace.h"
 #include "xorg.h"
 
 #define HAS_STD_LIBRARY 1
-#include "circular.h"
+#include "forking_machine/circular.h"
 
 // #include "empty_last.h"
 // using PlatformArchive = archived_event;
