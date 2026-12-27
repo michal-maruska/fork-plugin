@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.13)
 
+project(XorgForkPlugin)
 # /usr/share/cmake-3.30/Modules/FindPkgConfig.cmake
 # set(PKG_CONFIG_EXECUTABLE "$ENV{PKG_CONFIG}" CACHE FILEPATH "pkg-config executable")
 # mark_as_advanced(PKG_CONFIG_EXECUTABLE)
@@ -14,6 +15,7 @@ set(CMAKE_DEBUG_TARGET_PROPERTIES
   POSITION_INDEPENDENT_CODE
   )
 
+find_package(forking_machine CONFIG REQUIRED)
 
 # source only library:
 # the header file?
@@ -35,12 +37,22 @@ set(sources
 # enable warnings:
 # Wall
 add_compile_options("-Wall")
-add_library(fork MODULE ${sources})
 
+pkg_search_module(xorg-server REQUIRED xorg-server
+  IMPORTED_TARGET GLOBAL)
+# /usr/lib/x86_64-linux-gnu/pkgconfig/xorg-server.pc
+# or SDK?
+pkg_get_variable(moduledir xorg-server moduledir)
+pkg_get_variable(includedir xorg-server sdkdir)
+message(STATUS "Building Fork & install in " ${moduledir})
+message(STATUS "USing Xorg headers from " ${includedir})
+
+
+add_library(fork MODULE ${sources})
 target_link_libraries(fork PRIVATE forking_machine::forking_machine)
-#target_include_directories(fork AFTER PUBLIC PRIVATE "../src/")
 target_include_directories(fork AFTER PUBLIC PRIVATE ".")
-target_compile_definitions(fork PRIVATE VERSION_STRING="git-local-3"
+target_compile_definitions(fork PRIVATE
+    VERSION_STRING="git-local-3"
     ASSERT_DEFINED
 )
 
@@ -49,26 +61,9 @@ set_target_properties(fork PROPERTIES PREFIX "" # drop lib
   OUTPUT_NAME "fork"
 )
 
-pkg_search_module(xorg-server REQUIRED xorg-server
-  IMPORTED_TARGET GLOBAL)
-# /usr/lib/x86_64-linux-gnu/pkgconfig/xorg-server.pc
-# or SDK?
-
-
-#why not ${PkgConfig::xorg-server} -- because those are imported targets!
 target_link_libraries(fork PRIVATE PkgConfig::xorg-server)
-# ${xorg-server_LIBRARIES}
-# PROJECT_BINARY_DIR
-# ${PROJECT_SOURCE_DIR}/
 
 # set(CMAKE_MY_NAME "" CACHE STRING "Flags used by the compiler during all build types.")
-
-pkg_get_variable(moduledir xorg-server moduledir)
-pkg_get_variable(includedir xorg-server sdkdir)
-
-
-message(STATUS "Building Fork & install in " ${moduledir})
-message(STATUS "USing Xorg headers from " ${includedir})
 
 # $<INSTALL_PREFIX>
 install(FILES
