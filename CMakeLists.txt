@@ -14,42 +14,17 @@ project(fork-plugin)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED OFF)
+# CMakeLists.txt, after project()
+if(PROJECT_IS_TOP_LEVEL)
+    include(cmake/dev.cmake)
+endif()
+
 set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
 include_directories(include/)
-
-message(WARNING "######## test color output")
 
 # option(WITH_LIBINPUT "Build plugin for libinput." ON)
 # option(WITH_XORG "Build plugin for Xorg server" ON)
 # /usr/share/cmake-3.30/Modules/CMakeDependentOption.cmake
-
-# https://medium.com/@alasher/colored-c-compiler-output-with-ninja-clang-gcc-10bfe7f2b949
-# force for Ninja:
-option(FORCE_COLORED_OUTPUT "Always produce ANSI-colored output (GNU/Clang only)." FALSE)
-if (${FORCE_COLORED_OUTPUT})
-    if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-       add_compile_options(-fdiagnostics-color=always)
-       add_link_options(-fdiagnostics-color=always)
-    elseif ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-       add_compile_options(-fcolor-diagnostics -ferror-limit=2)
-       add_link_options(-fcolor-diagnostics)
-    else()
-      error("unknown compiler")
-    endif ()
-endif ()
-#end
-
-# why this? it builds everything with -lgcov !!
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|Flang")
-  # ai cmake-extras
-    include(CodeCoverage.cmake)
-    # whatever append_coverage_compiler_flags() / setup_target_for_coverage_* calls follow
-else()
-    message(STATUS "Skipping code coverage setup: compiler is ${CMAKE_CXX_COMPILER_ID}, not GNU/Clang/Flang")
-endif()
-
-add_compile_options(-fmax-errors=5)
-
 
 # configure_file(CMake/config.h.in ${PROJECT_BINARY_DIR}/include/config.h)
 
