@@ -3,13 +3,13 @@
 #include <libinput.h>
 #include <memory>
 #include <vector>
-#include "config.h"
-#include "machine.h"
+#include "forking_machine/config.h"
+#include "forking_machine/machine.h"
 #include "libinput_environment.h"
 // it seems this will be part of libinput!
 // but I want it c++
-#include "circular_archive.h"
-#include "userspace.h"
+#include "forking_machine/circular_archive.h"
+#include "forking_machine/userspace.h"
 
 
 using machineRec = forkNS::forkingMachine<libinputEnvironment,
