@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
 
-#include "../src/splitqueue.h"
+#include "forking_machine/splitqueue.h"
 #define HAS_STD_LIBRARY 1
-#include "../src/circular.h"
+#include "forking_machine/circular.h"
 
 
 class testEnvironment {

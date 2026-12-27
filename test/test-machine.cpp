@@ -1,21 +1,21 @@
 #include "gmock/gmock.h"
-#include <config.h>
+// #include <forking_machine/config.h>
 #include <gtest/gtest.h>
 
 #define HAS_STD_LIBRARY 1
-#include "circular.h"
+#include "forking_machine/circular.h"
 
-#include "fork_enums.h"
-#include "fork_base.h"
+#include "forking_machine/fork_enums.h"
+#include "forking_machine/fork_base.h"
 #include <memory>
 
-#include "userspace.h"
+#include "forking_machine/userspace.h"
 #include <thread>
 #include <vector>
 #include <atomic>
 
-#include "../src/machine.h"
-#include "empty_last.h"
+#include "forking_machine/machine.h"
+#include "forking_machine/empty_last.h"
 
 #include <gmock/gmock.h>
 
