@@ -1,3 +1,3 @@
-#include <forking_machine/api.h>   // your real headers
+#include <forking_machine/machine.h>   // your real headers
 
 int main() {}
