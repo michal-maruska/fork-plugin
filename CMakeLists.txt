@@ -34,21 +34,6 @@ target_include_directories(forking_machine INTERFACE
 target_compile_features(forking_machine INTERFACE cxx_std_17)
 
 
-if (FORKING_MACHINE_IS_TOP_LEVEL AND NOT WIN32)
-    find_package(PkgConfig)
-    if(PkgConfig_FOUND)
-        pkg_search_module(xorg-server IMPORTED_TARGET GLOBAL xorg-server)
-    endif()
-    if(xorg-server_FOUND)
-      add_subdirectory(xorg)
-    else()
-      message(STATUS "xorg-server NOT FOUND, hence not building xorg")
-    endif()
-else()
-    message(STATUS "Skipping Xorg subproject")
-endif()
-
-
 if(FORKING_MACHINE_IS_TOP_LEVEL)
   # check to have
   find_package(GTest)
