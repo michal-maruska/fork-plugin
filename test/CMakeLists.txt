@@ -4,7 +4,7 @@
 
 # this should be compatible with ctest(1).
 include(GoogleTest)
-include(../CodeCoverage.cmake)
+include(../cmake/CodeCoverage.cmake)
 
 include_directories(.)
 

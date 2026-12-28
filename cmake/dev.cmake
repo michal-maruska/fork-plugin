@@ -26,7 +26,7 @@ endif ()
 # why this? it builds everything with -lgcov !!
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|Flang")
   # ai cmake-extras
-    include(CodeCoverage.cmake)
+    include(cmake/CodeCoverage.cmake)
     # whatever append_coverage_compiler_flags() / setup_target_for_coverage_* calls follow
 else()
     message(STATUS "Skipping code coverage setup: compiler is ${CMAKE_CXX_COMPILER_ID}, not GNU/Clang/Flang")
