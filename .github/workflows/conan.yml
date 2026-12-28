@@ -1,0 +1,22 @@
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        cppstd: [17, 20]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install conan
+      - run: conan profile detect
+      - run: conan install . --output-folder=build --build=missing -s compiler.cppstd=${{ matrix.cppstd }} -g CMakeDeps -g CMakeToolchain
+      - run: cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - run: conan create . -s compiler.cppstd=${{ matrix.cppstd }}
+
