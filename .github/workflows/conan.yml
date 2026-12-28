@@ -16,9 +16,13 @@ jobs:
       - run: conan profile detect
 # --output-folder=build ... we already use cmake_layout
       - run: conan install .  --build=missing -s compiler.cppstd=${{ matrix.cppstd }} -g CMakeDeps -g CMakeToolchain
-      - run: cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=build/Release/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
-      - run: cmake --build build --config Release
-      - run: ctest --test-dir build -C Release --output-on-failure
+
+      #  -B build -DCMAKE_TOOLCHAIN_FILE=build/Release/generators/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
+      - run: cmake -S . --preset conan-release
+        # build --config Release
+      - run: cmake --build --preset conan-release
+        # here we HAVE TO know:
+      - run: ctest --test-dir build/Release -C Release --output-on-failure
       # - run: conan export . -s compiler.cppstd=${{ matrix.cppstd }}
       # this runs the test_package:
       - run: conan create . -s compiler.cppstd=${{ matrix.cppstd }}
