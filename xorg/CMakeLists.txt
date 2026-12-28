@@ -42,10 +42,10 @@ pkg_search_module(xorg-server REQUIRED xorg-server
   IMPORTED_TARGET GLOBAL)
 # /usr/lib/x86_64-linux-gnu/pkgconfig/xorg-server.pc
 # or SDK?
-pkg_get_variable(moduledir xorg-server moduledir)
-pkg_get_variable(includedir xorg-server sdkdir)
-message(STATUS "Building Fork & install in " ${moduledir})
-message(STATUS "USing Xorg headers from " ${includedir})
+pkg_get_variable(XORG_MODULEDIR xorg-server moduledir)
+pkg_get_variable(XORG_SDKDIR xorg-server sdkdir)
+message(STATUS "Building Fork & install in " ${XORG_MODULEDIR})
+message(STATUS "USing Xorg headers from " ${XORG_SDKDIR})
 
 
 add_library(fork MODULE ${sources})
@@ -65,16 +65,16 @@ target_link_libraries(fork PRIVATE PkgConfig::xorg-server)
 
 # set(CMAKE_MY_NAME "" CACHE STRING "Flags used by the compiler during all build types.")
 
-# $<INSTALL_PREFIX>
-install(FILES
-  ../include/fork_requests.h
-  ../include/fork_enums.h
-  #PUBLIC_HEADER
-  DESTINATION ${includedir}
-)
-
 install(TARGETS fork
   EXPORT fork
-  LIBRARY    DESTINATION ${moduledir}
-  # CMAKE_INSTALL_PREFIX CMAKE_INSTALL_LIBDIR
-  )
+  LIBRARY    DESTINATION ${XORG_MODULEDIR})
+# fixme: /input
+
+find_path(FM_INCLUDE_DIR forking_machine/fork_enums.h REQUIRED NO_CACHE)   # CMake 3.21+
+
+install(FILES
+        ${FM_INCLUDE_DIR}/forking_machine/fork_enums.h
+        ${FM_INCLUDE_DIR}/forking_machine/fork_requests.h
+        DESTINATION ${XORG_SDKDIR}/forking_machine)
+
+
