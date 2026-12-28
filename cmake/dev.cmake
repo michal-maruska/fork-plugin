@@ -23,19 +23,7 @@ if (${FORCE_COLORED_OUTPUT})
 endif ()
 #end
 
-# why this? it builds everything with -lgcov !!
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|Flang")
-  # ai cmake-extras
-    include(cmake/CodeCoverage.cmake)
-    # whatever append_coverage_compiler_flags() / setup_target_for_coverage_* calls follow
-else()
-    message(STATUS "Skipping code coverage setup: compiler is ${CMAKE_CXX_COMPILER_ID}, not GNU/Clang/Flang")
-endif()
-
 add_compile_options(-fmax-errors=5)
-
-
-
 # target_compile_features(forking_machine PUBLIC cxx_std_20)
 # set_target_properties(forking_machine PROPERTIES
 #     INTERFACE_CXX_STANDARD 20

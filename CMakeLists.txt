@@ -36,6 +36,20 @@ target_compile_features(forking_machine INTERFACE cxx_std_17)
 # `ALIAS'
 add_library(forking_machine::forking_machine ALIAS forking_machine)
 
+
+
+## Coverage:
+# why this? it builds everything with -lgcov !!
+option(FORKING_MACHINE_COVERAGE "Instrument tests for coverage" OFF)
+if(FORKING_MACHINE_COVERAGE)
+    if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|Flang")
+        message(FATAL_ERROR "Coverage is not supported with ${CMAKE_CXX_COMPILER_ID}")
+    endif()
+    include(cmake/CodeCoverage.cmake)
+    append_coverage_compiler_flags()   # plus your setup_target_for_coverage_* calls
+endif()
+
+
 if(FORKING_MACHINE_IS_TOP_LEVEL)
   # check to have
   find_package(GTest)

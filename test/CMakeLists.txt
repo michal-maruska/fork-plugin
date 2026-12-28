@@ -4,7 +4,6 @@
 
 # this should be compatible with ctest(1).
 include(GoogleTest)
-include(../cmake/CodeCoverage.cmake)
 
 include_directories(.)
 
@@ -12,7 +11,6 @@ include_directories(.)
 if(NOT TARGET gtest)
   find_package(GTest REQUIRED)
 endif()
-append_coverage_compiler_flags()
 
 find_package(Boost)
 if(Boost_FOUND)
