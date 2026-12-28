@@ -11,7 +11,7 @@ jobs:
         cppstd: [17, 20]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: pip install conan
       - run: conan profile detect
 
