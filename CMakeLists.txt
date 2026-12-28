@@ -33,10 +33,13 @@ target_include_directories(forking_machine INTERFACE
 )
 target_compile_features(forking_machine INTERFACE cxx_std_17)
 
+# `ALIAS'
+add_library(forking_machine::forking_machine ALIAS forking_machine)
 
 if(FORKING_MACHINE_IS_TOP_LEVEL)
   # check to have
   find_package(GTest)
+  # Conan should provide it!
   if(NOT GTest_FOUND)
     include(FetchContent)
     FetchContent_Declare(
