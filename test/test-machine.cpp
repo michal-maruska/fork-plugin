@@ -332,7 +332,7 @@ TEST_F(machineTest, AcceptTimeForksOnTimeout) {
   EXPECT_CALL(*environment, detail_of(testing::_)).WillRepeatedly(Return(A));
   EXPECT_CALL(*environment, press_p(testing::_)).WillRepeatedly(Return(true));
   EXPECT_CALL(*environment, release_p(testing::_)).WillRepeatedly(Return(false));
-  EXPECT_CALL(*environment, push_time(a_time));
+  // no push_time(a_time) here: the Time is stored on accept_time() only.
 
   Time decision_time = fm->accept_event(A_pevent);
   EXPECT_GT(decision_time, a_time); // so 101
