@@ -13,3 +13,30 @@ gdb ....
 * reload on the current one:
 xplugin -fork && xplugin fork && xkb-configure
 forkto -d 1 </dev/null
+
+
+
+
+* conan:
+
+** core:
+conan export .
+conan create .
+      test_package!
+
+conan install .
+cmake --preset conan-release
+cmake --build    --preset conan-release
+ctest --test-dir build/Release --output-on-failure
+  ... this runs tests?
+
+
+** xorg/libinput
+conan install . --build=missing -s build_type=Release -nr
+cmake  --build    --preset conan-release
+
+# beware: if the file in system dir is user-owned it will be *overwritten* in-place!
+sudo cmake --install build/Release
+
+
+
