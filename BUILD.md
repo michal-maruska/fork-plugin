@@ -1,4 +1,4 @@
-* Build with cmake:
+## Build with cmake:
 
 
 mkdir build
@@ -17,7 +17,7 @@ sudo ninja  install
 
 (cd test/; ctest )
 
-** Get coverage report:
+### Get coverage report:
 
 lcov -c -d . -o main_coverage.info
 *** But I don't want to include c++/14/bits/ ....
@@ -29,20 +29,20 @@ Overall coverage rate:
   lines......: 53.6% (1238 of 2310 lines)
   functions..: 42.4% (722 of 1703 functions)
 
-# for some IDE:
+### for some IDE:
 ln -s build/compile_commands.json .
 
-*** clang for the profiling libs
+### clang for the profiling libs
 ai libclang-rt-dev
 
 
-* debug:
+## debug:
 script zapis  -c "ninja -v"
 
 
-* Xorg headers files not clean to be used by C++ compiler
+## Xorg headers files not clean to be used by C++ compiler
 
-** min/max macros
+### min/max macros
 
 /usr/include/xorg/misc.h
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -57,11 +57,11 @@ from...
 
 
 
-** wrong files picked by:
+## Wrong files picked by:
 #include <math.h>
 #include <stdlib.h>
 
-*** fix in:
+### fix in:
 /usr/include/xorg/os.h
 /usr/include/xorg/misc.h
 
@@ -73,15 +73,15 @@ from...
 sudo chown michal  /usr/include/xorg/misc.h
 
 
-* bugs:
+## bugs:
 error: 'KeyCode machineRec::forkActive [256]' is private within this context
 
 error: redeclaration of 'Time machineRec::mCurrent_time'
 
 
-* CMake Error: INSTALL(EXPORT) given unknown export "EXPORT_module"
+## CMake Error: INSTALL(EXPORT) given unknown export "EXPORT_module"
 
-* ctest:
+## ctest:
 ai libgtest-dev
 
 g++ test-circular.cpp
@@ -93,7 +93,7 @@ cd tests; ctest
 cmake --build . -t test
 
 
-* invoke single target:
+## invoke single target:
 ninja src/CMakeFiles/fork.dir/history.cpp.o
 
 ai libgmock-dev
@@ -122,7 +122,7 @@ EXTERNC void mylibrary_mytype_doit(mylibrary_mytype_t self, int param);
 * why extern?
 
 
-* missing symbols:
+## missing symbols:
 - explicit template instantiation
 - at runtime crash --- still missing symbols?
 
@@ -145,3 +145,6 @@ so it's C++
 
 only _X_EXPORT makes visible!
 all other .hidden
+
+
+## Using asan
