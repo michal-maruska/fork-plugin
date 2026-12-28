@@ -14,9 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install conan
       - run: conan profile detect
-      - run: conan install . --output-folder=build --build=missing -s compiler.cppstd=${{ matrix.cppstd }} -g CMakeDeps -g CMakeToolchain
-      - run: cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
+# --output-folder=build ... we already use cmake_layout
+      - run: conan install .  --build=missing -s compiler.cppstd=${{ matrix.cppstd }} -g CMakeDeps -g CMakeToolchain
+      - run: cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=build/Release/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
+      # - run: conan export . -s compiler.cppstd=${{ matrix.cppstd }}
+      # this runs the test_package:
       - run: conan create . -s compiler.cppstd=${{ matrix.cppstd }}
 
