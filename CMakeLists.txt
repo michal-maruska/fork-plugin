@@ -24,16 +24,6 @@ include_directories(include/)
 # option(WITH_XORG "Build plugin for Xorg server" ON)
 # /usr/share/cmake-3.30/Modules/CMakeDependentOption.cmake
 
-# why this? it builds everything with -lgcov !!
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|Flang")
-  # ai cmake-extras
-    include(CodeCoverage.cmake)
-    # whatever append_coverage_compiler_flags() / setup_target_for_coverage_* calls follow
-else()
-    message(STATUS "Skipping code coverage setup: compiler is ${CMAKE_CXX_COMPILER_ID}, not GNU/Clang/Flang")
-endif()
-
-
 # configure_file(CMake/config.h.in ${PROJECT_BINARY_DIR}/include/config.h)
 
 add_library(forking_machine INTERFACE)
@@ -43,6 +33,19 @@ target_include_directories(forking_machine INTERFACE
 )
 add_library(forking_machine::forking_machine ALIAS forking_machine)
 target_compile_features(forking_machine INTERFACE cxx_std_17)
+
+
+
+## Coverage:
+# why this? it builds everything with -lgcov !!
+option(FORKING_MACHINE_COVERAGE "Instrument tests for coverage" OFF)
+if(FORKING_MACHINE_COVERAGE)
+    if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|Flang")
+        message(FATAL_ERROR "Coverage is not supported with ${CMAKE_CXX_COMPILER_ID}")
+    endif()
+    include(cmake/CodeCoverage.cmake)
+    append_coverage_compiler_flags()   # plus your setup_target_for_coverage_* calls
+endif()
 
 
 if (FORKING_MACHINE_IS_TOP_LEVEL AND NOT WIN32)
