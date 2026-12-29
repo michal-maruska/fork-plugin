@@ -5,23 +5,18 @@
 #include <vector>
 #include "forking_machine/config.h"
 #include "forking_machine/machine.h"
-#include "libinput_environment.h"
 // it seems this will be part of libinput!
 // but I want it c++
-#include "forking_machine/circular_archive.h"
+#define HAS_STD_LIBRARY 1
+#include "forking_machine/circular.h"
 #include "forking_machine/userspace.h"
 
+#include "libinput_environment.h"
 
 using machineRec = forkNS::forkingMachine<libinputEnvironment,
-                                          UserspaceTrait
+                                          UserspaceTrait,
+                                          circular_buffer
                                           >;
-namespace forkNS {
-  // explicit instantiation
-template uint64_t
-forkingMachine<libinputEnvironment, UserspaceTrait>::accept_event(const libinputEvent& pevent);
-}
-
-
 static
 void accept_event(void* user_data, const struct libinput_device *device, const struct libinput_event_keyboard *key_event)
 {
@@ -46,7 +41,7 @@ void accept_event(void* user_data, const struct libinput_device *device, const s
 
 
 static void
-accept_time(void* user_data, struct libinput_device *device, uint64_t time) {
+accept_time(void* user_data, const struct libinput_device *device, uint64_t time) {
   machineRec* forking_machine = static_cast<machineRec*>(user_data);
 
   uint64_t next_time = forking_machine->accept_time(time);

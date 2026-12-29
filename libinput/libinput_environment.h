@@ -188,7 +188,8 @@ public:
     archived_event.press = press_p(pevent);
   };
 
-  void relay_event(const libinputEvent &pevent) const {
+    // void relay_event(const libinputEvent &pevent) const {
+    void output(libinputEvent& pevent, fork_reason_t reason, Keycode code) {
     auto &li_event = const_cast<libinputEvent&>(static_cast<const libinputEvent&>(pevent));
 #if 0
     log("%s: (%p) %p, device %p\n", __func__, pevent, event, GET_DEVICE(pevent));
@@ -217,13 +218,14 @@ public:
     va_end(args);
   }
 
-  void vlog(const char* format, va_list args) const {
+  int vlog(const char* format, va_list args) const {
     services->vlog(services, LIBINPUT_LOG_PRIORITY_INFO, format, args);
+    return 0;
   }
 
 
   // the idea was to return a string. but who will deallocate it?
-  void fmt_event(const char* message, const libinputEvent &pevent) const {
+  void log_event(const char* message, const libinputEvent &pevent) const {
     // return std::string("");
     log("%s (%s): %pm\n", message, __func__, GET_EVENT(pevent));
   };
