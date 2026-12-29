@@ -1236,7 +1236,7 @@ public:
             process_automaton_locked(false);
 
 
-            unique_outqueue_lock lock(mOutqueueLock);
+            unique_outqueue_lock lock2(mOutqueueLock);
             output_time = mCurrent_time;
         }
         flush_to_next();
