@@ -1,5 +1,6 @@
 #pragma once
 #include "forking_machine/scope-logger.h"
+#include "forking_machine/attributes.h"
 #include "config.h"
 
 #include "forking_machine/fork_base.h"
@@ -29,7 +30,8 @@ public:
 
 #define FORK_DEBUG 1
 
-    void trace(const char *fmt, ...) __attribute__((format(printf, 2, 3))) {
+    FORKING_PRINTF(2,3)
+    void trace(const char *fmt, ...) {
 #ifdef FORK_DEBUG
       if (log_) {
         va_list ap;
