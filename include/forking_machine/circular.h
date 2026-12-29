@@ -27,7 +27,7 @@
 
 #else
 
-#include "my-memory.h"
+#include "forking_machine/my-memory.h"
 #define DISABLE_SWAP 1
 #endif
 

@@ -4,11 +4,11 @@
 #include <libinput.h>
 
 // #include "fork_requests.h"
-#include "platform.h"
-#include "colors.h"
+#include "forking_machine/platform.h"
+#include "forking_machine/colors.h"
 #include <memory>
 #include <string>
-#include "fork_base.h"
+#include "forking_machine/fork_base.h"
 
 // struct libinput_event_keyboard;
 

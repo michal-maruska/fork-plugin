@@ -1,8 +1,8 @@
 #pragma once
-#include "scope-logger.h"
+#include "forking_machine/scope-logger.h"
 #include "config.h"
 
-#include "fork_base.h"
+#include "forking_machine/fork_base.h"
 // This code is supposed to have minimum dependencies.
 // It can be compiled for Kernel environment, where C++ std-lib is absent.
 // this limits: exceptions, memory allocation, iterators

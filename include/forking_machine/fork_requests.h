@@ -89,7 +89,7 @@ typedef struct _forkGetConfigureKey {
 } forkGetConfigureKeyReq;
 #define sz_forkGetConfigureKeyReq  12
 
-#include "fork_enums.h"
+#include "forking_machine/fork_enums.h"
 
 /*  Dumping Events */
 typedef struct _fork_event_notify {
