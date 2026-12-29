@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run from the source directory, with network, before the package build.
+set -eu
+conan profile detect --exist-ok
+conan export ..
+conan install . -nr --build=missing \
+    -s build_type=Release -s compiler.cppstd=20 \
+    --deployer=full_deploy --deployer-folder=conan-deps \
+    --output-folder=conan-deps

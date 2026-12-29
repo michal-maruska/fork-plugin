@@ -6,8 +6,13 @@
 # makefile
 # ninja ... not colored, but neither the GCC output: errors!
 
-m___override_dh_auto_configure:
-	dh_auto_configure -- -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+override_dh_auto_configure:
+	# dh_auto_configure -- -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+	dh_auto_configure -- \
+	  -DCMAKE_TOOLCHAIN_FILE=$(CURDIR)/conan-deps/build/Release/generators/conan_toolchain.cmake \
+	  -DCMAKE_BUILD_TYPE=Release
+	# not for CI:
+	# -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 	#GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 	#-fdiagnostics-color
 
