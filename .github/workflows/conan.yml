@@ -1,0 +1,19 @@
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        cppstd: [17, 20]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install conan
+      - run: conan profile detect
+
+      - run: conan build . --build=missing -s compiler.cppstd=${{ matrix.cppstd }}    # unit tests
+      - run: conan create . --build=missing -s compiler.cppstd=${{ matrix.cppstd }}   # test_package
