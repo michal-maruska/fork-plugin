@@ -1,8 +1,13 @@
 #!/bin/sh
 # Run from the source directory, with network, before the package build.
 set -eu
+
+# Get the core conan package into local cache:
+core=$(mktemp -d)
+git clone --depth 1 --branch 0.7 https://github.com/michal-maruska/fork-plugin "$core"
 conan profile detect --exist-ok
-conan export ..
+conan export "$core"
+
 conan install . -nr --build=missing \
     -s build_type=Release -s compiler.cppstd=20 \
     --deployer=full_deploy --deployer-folder=conan-deps \
