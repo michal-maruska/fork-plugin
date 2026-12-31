@@ -74,7 +74,7 @@ find_path(FM_INCLUDE_DIR forking_machine/fork_enums.h REQUIRED NO_CACHE)   # CMa
 
 install(FILES
         ${FM_INCLUDE_DIR}/forking_machine/fork_enums.h
-        ${FM_INCLUDE_DIR}/forking_machine/fork_requests.h
+        fork_requests.h
         DESTINATION ${XORG_SDKDIR}/forking_machine)
 
 

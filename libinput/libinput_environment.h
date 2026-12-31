@@ -3,7 +3,6 @@
 #include <cstdint>
 #include <libinput.h>
 
-// #include "fork_requests.h"
 #include "forking_machine/platform.h"
 #include "forking_machine/colors.h"
 #include <memory>
