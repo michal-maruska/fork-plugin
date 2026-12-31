@@ -1,4 +1,7 @@
-# when this is the top project, we do more
+
+
+# I used to FetchContent this project...
+# When this is the top project, we do more
 # otherwise just define the ... library
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     set(FORKING_MACHINE_IS_TOP_LEVEL TRUE)
@@ -29,14 +32,12 @@ include_directories(include/)
 add_library(forking_machine INTERFACE)
 target_include_directories(forking_machine INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-)
+  )
+
 target_compile_features(forking_machine INTERFACE cxx_std_17)
 
 # `ALIAS'
 add_library(forking_machine::forking_machine ALIAS forking_machine)
-
-
 
 ## Coverage:
 # why this? it builds everything with -lgcov !!
@@ -50,7 +51,7 @@ if(FORKING_MACHINE_COVERAGE)
 endif()
 
 
-if(FORKING_MACHINE_IS_TOP_LEVEL)
+if(FORKING_MACHINE_IS_TOP_LEVEL AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/test/CMakeLists.txt)
   # check to have
   find_package(GTest)
   # Conan should provide it!
