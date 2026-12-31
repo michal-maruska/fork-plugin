@@ -65,7 +65,11 @@ if(FORKING_MACHINE_IS_TOP_LEVEL)
   FetchContent_MakeAvailable(googletest)
   endif()
 
-
   enable_testing()
   add_subdirectory(test)
 endif()
+
+
+install(DIRECTORY include/forking_machine DESTINATION include
+        FILES_MATCHING PATTERN "*.h")
+install(FILES cmake/forking_machine-std.cmake DESTINATION cmake)

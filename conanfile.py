@@ -12,7 +12,7 @@ class ForkingMachine(ConanFile):
     settings = "os", "arch", "compiler", "build_type"
     no_copy_source = True
     generators = "CMakeToolchain", "CMakeDeps"
-    exports_sources = "include/forking_machine/*.h", "cmake/*.cmake", "CMakeLists.txt", "tests/*"
+    exports_sources = "include/forking_machine/*.h", "cmake/*.cmake", "CMakeLists.txt"
 
     def validate(self):
         check_min_cppstd(self, 17)
@@ -35,13 +35,10 @@ class ForkingMachine(ConanFile):
             cmake.build()
             cmake.test()
 
-
     def package(self):
-        copy(self, "*.h", os.path.join(self.source_folder, "include/forking_machine"),
-             os.path.join(self.package_folder, "include/forking_machine"))
-        # plus the existing header copy
-        copy(self, "*.cmake", os.path.join(self.source_folder, "cmake"),
-            os.path.join(self.package_folder, "cmake"))
+        cmake = CMake(self)
+        cmake.configure()
+        cmake.install()
 
     def package_id(self):
         self.info.clear()
