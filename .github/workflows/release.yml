@@ -31,6 +31,5 @@ jobs:
     uses: michal-maruska/workflows/.github/workflows/build-and-publish-deb.yml@main
     with:
       ref: ${{ inputs.ref || github.ref }}
-      source_dir: xorg
       architectures: ${{ inputs.architectures || vars.DEFAULT_ARCHITECTURES || '["amd64","arm64"]' }}
     secrets: inherit

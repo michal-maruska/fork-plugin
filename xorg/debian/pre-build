@@ -1,6 +1,7 @@
 #!/bin/sh
 # Run from the source directory, with network, before the package build.
 set -eu
+set -x
 
 # Get the core conan package into local cache:
 core=$(mktemp -d)
